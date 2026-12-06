@@ -27,11 +27,17 @@ public class HornetScript : MonoBehaviour
 
     public bool isHooked;
 
+    public bool grounded;
+
     Rigidbody2D hornetRb;
+
+    public bool clawlineUsed;
+
+    public Vector3 checkpoint;
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (hornetRb.linearVelocityY != 0) return;
+        if (grounded == false && !isHooked) return;
 
         if (clawExists)
         {
@@ -50,11 +56,15 @@ public class HornetScript : MonoBehaviour
     public void OnClawline(InputAction.CallbackContext context)
     {
 
+        if (clawlineUsed) return;
+
         if (isHooked) isHooked = false;
             if (context.performed)
         {
             if(clawExists == false)
             {
+                if (!grounded) clawlineUsed = true;
+
                 Instantiate(ClawLine);
                 clawExists = true;
                 animator.SetBool("Clawline", true);
@@ -73,6 +83,9 @@ public class HornetScript : MonoBehaviour
        gravity = 9.8f;
         isHooked = false;
         animator = GetComponent<Animator>();
+        grounded = true;
+
+        checkpoint = new Vector3(0f, -5f, 0f);
     }
 
     void Awake()

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.EventSystems;
+using Unity.VisualScripting;
 
 public class ClawlineScript : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class ClawlineScript : MonoBehaviour
     private SpriteRenderer childSprite;
 
     bool bouncyThingHit = false;
+
+    private Vector3 hookCenter;
 
 
 
@@ -64,11 +67,17 @@ public class ClawlineScript : MonoBehaviour
         if (collision.TryGetComponent<IHookable>(out var thing))
         {
             hitHook = true;
+            hookCenter = collision.transform.position;
+            hornetScript.clawlineUsed = false;
+
+
         }
 
         if (collision.TryGetComponent<IDamageable>(out var target))
         {
             target.TakeDamage(5f);
+            hornetScript.clawlineUsed = false;
+
 
 
         }
@@ -76,6 +85,7 @@ public class ClawlineScript : MonoBehaviour
         if (collision.TryGetComponent<IBouncable>(out var bouncy))
         {
             bouncyThingHit = true;
+            hornetScript.clawlineUsed = false;
 
 
         }
@@ -112,6 +122,7 @@ public class ClawlineScript : MonoBehaviour
         {
             while (Vector2.Distance(hornetRb.position, transform.position) > 0.2f && currTime < timeOut)
             {
+                if (hornetScript.clawExists == false) break;
                 moveHornet();
                 currTime += Time.fixedDeltaTime;
 
@@ -121,12 +132,18 @@ public class ClawlineScript : MonoBehaviour
         {
             while (Vector2.Distance(hornetRb.position, (Vector2)transform.position) > 0.2f && currTime < timeOut)
                         {
-                            moveHornet();
+                if (hornetScript.clawExists == false) break;
+                moveHornet();
                         currTime += Time.fixedDeltaTime;
 
                         yield return new WaitForFixedUpdate();
                         }
-            if (hitHook)hornetScript.isHooked = true;
+            if (hitHook)
+            {
+
+                hornetRb.position = hookCenter;
+                hornetScript.isHooked = true;
+            }
         }
 
         if (bouncyThingHit)

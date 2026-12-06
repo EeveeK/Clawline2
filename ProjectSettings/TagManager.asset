@@ -39,8 +39,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: bg
+    uniqueID: 3563811311
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Player
+    uniqueID: 143538235
+    locked: 0
+  - name: UI
+    uniqueID: 2053586743
     locked: 0
   m_RenderingLayers:
   - Default

@@ -6,6 +6,8 @@ public class EnemyScript : MonoBehaviour, IDamageable,IHittable, IDealDamage, IB
     [SerializeField] float maxHealth = 10f;
     [SerializeField] float currentHealth;
 
+    private EnemyRespawn EnemyRespawn;
+
     bool invulnerable = false;
 
     public void TakeDamage(float amount)
@@ -21,7 +23,8 @@ public class EnemyScript : MonoBehaviour, IDamageable,IHittable, IDealDamage, IB
 
         if (currentHealth <= 0f)
         {
-            Destroy(gameObject);
+            EnemyRespawn.Die();
+            currentHealth = maxHealth;
         } 
         
     }
@@ -45,7 +48,7 @@ public class EnemyScript : MonoBehaviour, IDamageable,IHittable, IDealDamage, IB
     }
     void Start()
     {
-        
+        EnemyRespawn = GetComponent<EnemyRespawn>();
     }
 
     // Update is called once per frame
